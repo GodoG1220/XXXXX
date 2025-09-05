@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>접속 확인</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #eee;
+      font-family: 'Pretendard', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    input[type="password"] {
+      padding: 0.5rem;
+      font-size: 1rem;
+      background: #111;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 5px;
+      outline: none;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      background-color: #222;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .message {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      color: #0ff;
+      display: none;
+    }
+    .shake {
+      animation: shake 0.4s;
+    }
+    @keyframes shake {
+      0% { transform: translate(5px, 0); }
+      25% { transform: translate(-5px, 0); }
+      50% { transform: translate(5px, 0); }
+      75% { transform: translate(-5px, 0); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>암호를 입력하십시오.</h1>
+  <input type="text" id="password" placeholder="암호 또는 색상 입력..." style="-webkit-text-security: disc;" />
+  <button onclick="checkPassword()">확인</button>
+  <div class="message" id="message"></div>
+
+  <script>
+    let failCount = 0;
+    const maxFails = 5;
+
+    function shakeBody() {
+      document.body.classList.add("shake");
+      setTimeout(() => document.body.classList.remove("shake"), 400);
+    }
+
+    function blockAccess() {
+      document.body.innerHTML = '<h1 style="color:red;">접속이 차단되었습니다.</h1>';
+    }
+
+    function checkPassword() {
+      const input = document.getElementById("password").value.trim().toLowerCase();
+      const message = document.getElementById("message");
+
+      const responses = {
+        "rainbow": "추후 뵙겠습니다.",
+        "청색": "지시사항: 오늘 거울을 피하십시오.",
+        "적색": "지시사항: 손톱을 정리하지 마십시오.",
+        "백색": "지시사항: 엘리베이터를 타지 마십시오.",
+        "흑색": "지시사항: 최근 사진을 보지 마십시오.",
+        "자색": "지시사항: 모르는 번호로부터 오는 전화를 받지 마십시오.",
+        "황색": "지시사항: 창문을 다시 확인하십시오."
+      };
+
+      if (responses[input]) {
+        message.textContent = responses[input];
+        message.style.display = "block";
+      } else {
+        failCount++;
+        shakeBody();
+        alert("암호가 올바르지 않습니다. 남은 시도: " + (maxFails - failCount));
+        if (failCount >= maxFails) {
+          blockAccess();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
